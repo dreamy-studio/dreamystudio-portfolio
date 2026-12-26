@@ -1,13 +1,14 @@
 import { ref, watch } from 'vue'
 import type { AccentId } from '@/types'
 import { DEFAULT_ACCENT, isAccentId } from '@/data/accents'
+import { isBrowser } from './isBrowser'
 
 const STORAGE_KEY = 'dreamdev:accent'
 
 const accent = ref<AccentId>(DEFAULT_ACCENT)
 
 function detectInitial(): AccentId {
-  if (typeof localStorage !== 'undefined') {
+  if (isBrowser) {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (isAccentId(saved)) return saved
   }
@@ -15,6 +16,7 @@ function detectInitial(): AccentId {
 }
 
 function applyAccent(value: AccentId) {
+  if (!isBrowser) return
   document.documentElement.style.setProperty('--accent', `var(--catppuccin-color-${value})`)
 }
 
@@ -31,6 +33,7 @@ export function useAccent() {
 
   watch(accent, (value) => {
     applyAccent(value)
+    if (!isBrowser) return
     try {
       localStorage.setItem(STORAGE_KEY, value)
     } catch {

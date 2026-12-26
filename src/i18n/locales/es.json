@@ -1,13 +1,13 @@
 {
   "site": {
     "title": "dreamdev — Programador de Videojuegos y Desarrollador Web",
-    "description": "Portfolio de dreamdev, programador de videojuegos y desarrollador web frontend."
+    "description": "Portfolio de dreamdev, programador de videojuegos y desarrollador web frontend.",
+    "name": "dreamdev"
   },
   "nav": {
     "skipToContent": "Saltar al contenido",
-    "stageAria": "Navegación de diapositivas",
-    "next": "Siguiente diapositiva",
-    "prev": "Diapositiva anterior",
+    "menu": "Menú",
+    "close": "Cerrar menú",
     "items": {
       "hero": "Inicio",
       "about": "Sobre mí",
@@ -24,26 +24,28 @@
     },
     "accent": "Color de acento",
     "locale": {
-      "toEn": "Switch to English",
+      "toEn": "Cambiar a Inglés",
       "toEs": "Cambiar a Español"
     }
   },
   "progress": {
-    "aria": "Progreso de scroll",
-    "slide": "Ir a {section}"
+    "aria": "Progreso de scroll"
   },
   "hero": {
     "greeting": "Hola, soy {name} ✨",
     "tagline": "Programador de Videojuegos y Desarrollador Web Frontend",
     "scroll": "Desliza",
-    "ctaContact": "Hablemos"
+    "ctaContact": "Contáctame"
   },
   "about": {
     "heading": "Sobre mí",
     "bio": [
-      "Soy Programador de Videojuegos y Desarrollador Web Frontend, me encanta programar todo el tiempo.",
-      "Mi sueño es dominar la mayor cantidad posible de lenguajes, tecnologías y herramientas, para adaptarme a cualquier proyecto y dar vida a cualquier idea.",
-      "Amo Catppuccin Mocha."
+      "¡Hola! Me llamo Alonso y soy un desarrollador enfocado en la programación de videojuegos y el desarrollo web frontend.",
+      "Dos grandes áreas me motivan: los videojuegos y la tecnología, y la programación es el puente que las conecta perfectamente.",
+      "",
+      "Debido a esto, uno de mis objetivos es aprender tantos lenguajes de programación como sea posible. En el desarrollo de videojuegos, me encanta dar vida a personajes, diseñar entornos inmersivos y construir experiencias memorables. Pero no me limito a un solo entorno; también soy un entusiasta multiplataforma que disfruta de la creación de software y de aprender constantemente nuevas herramientas y frameworks.",
+      "Como profesional, soy altamente enfocado. Valoro enormemente el trabajo en equipo; disfruto mucho más colaborar que trabajar solo, motivado por construir algo colectivamente donde cada persona aporta valor a través de su propia contribución.",
+      "En mi tiempo libre juego videojuegos; mi favorito es <a href=\"https://osu.ppy.sh\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"bio-link-osu\">osu!</a>, un juego de ritmo, y soy fan de la paleta de colores de <a href=\"https://catppuccin.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"bio-link-catppuccin\">Catppuccin</a>."
     ]
   },
   "skills": {
@@ -52,25 +54,118 @@
       "engines": "Motores",
       "languages": "Lenguajes",
       "frontend": "Frontend",
-      "design": "Diseño"
+      "design": "Diseño",
+      "tools": "Herramientas"
     }
   },
   "projects": {
+    "status": {
+      "wip": "En desarrollo",
+      "concept": "Concepto"
+    },
+    "placeholder": "Marcador",
+    "viewAll": "Ver todos los proyectos",
     "heading": "Proyectos",
+    "back": "Todos los proyectos",
+    "detail": {
+      "year": "Año",
+      "stack": "Stack",
+      "highlights": "Destacados",
+      "screenshots": "Capturas",
+      "nextSteps": "Próximos pasos"
+    },
     "source": "Código",
-    "play": "Jugar",
+    "download": "Descargar",
     "items": {
-      "alpha": {
-        "title": "Proyecto Alpha",
-        "description": "Un prototipo corto de acción-aventura hecho en Unity con C#."
+      "dark-forest": {
+        "title": "Dark Forest",
+        "description": "Un juego en desarrollo. El proyecto ha comenzado y su dirección se está definiendo.",
+        "role": "Desarrollador de juegos",
+        "overview": [
+          "Dark Forest es un juego en desarrollo y el próximo proyecto de este portafolio.",
+          "El proyecto ya comenzó; el primer paso es definir su alcance y construir una primera versión jugable."
+        ],
+        "highlights": [
+          "Preparar el repositorio y la base del proyecto.",
+          "Elegir el motor y definir el alcance de una primera versión jugable.",
+          "Construir e iterar sobre la primera versión jugable."
+        ],
+        "shots": [
+          "Primera versión jugable",
+          "Trabajo en curso"
+        ]
       },
       "neon-runner": {
         "title": "Neon Runner",
-        "description": "Un endless runner cyberpunk hecho en Unreal Engine 5."
+        "description": "Un concepto de endless runner centrado en la velocidad, obstáculos legibles y una puntuación clara por superar.",
+        "role": "Programador y diseñador",
+        "overview": [
+          "Neon Runner es un concepto de endless runner enfocado en el movimiento rápido y patrones de obstáculos legibles.",
+          "El diseño se centra en un bucle simple: correr, reaccionar y buscar una puntuación más alta."
+        ],
+        "highlights": [
+          "Mantiene el movimiento responsivo para que cada partida se sienta inmediata y controlada.",
+          "Usa patrones de obstáculos que siguen siendo legibles a medida que aumenta el ritmo.",
+          "Plantea la puntuación como la razón principal para volver a intentarlo."
+        ],
+        "shots": [
+          "Carrera infinita",
+          "Persecución de puntuación"
+        ]
       },
-      "dreamdev-web": {
-        "title": "dreamdev web",
-        "description": "Un experimento de sitio personal con Vue, Nuxt y Astro."
+      "voxel-shooter": {
+        "title": "Voxel Shooter",
+        "description": "Un concepto de shooter en primera persona donde los entornos de vóxeles se destruyen bajo el fuego.",
+        "role": "Programador",
+        "overview": [
+          "Voxel Shooter es un concepto de shooter en primera persona ambientado en arenas de vóxeles destructibles.",
+          "La idea central es simple: el combate cambia el espacio y el espacio cambia cómo se desarrolla el combate."
+        ],
+        "highlights": [
+          "Hace que el entorno forme parte del combate mediante estructuras de vóxeles destructibles.",
+          "Apunta a enfrentamientos donde la cobertura y las líneas de visión pueden cambiar durante la partida.",
+          "Mantiene la arena legible incluso mientras el terreno se rompe."
+        ],
+        "shots": [
+          "Arena de combate",
+          "Destrucción de vóxeles"
+        ]
+      },
+      "pixel-art-tool": {
+        "title": "Pixel Art Tool",
+        "description": "Un concepto de editor pequeño en el navegador para dibujar y exportar sprites de pixel art.",
+        "role": "Desarrollador frontend",
+        "overview": [
+          "Pixel Art Tool es un concepto de editor ligero en el navegador enfocado en sprites de pixel art.",
+          "Está diseñado alrededor de un flujo directo sobre el lienzo: dibujar, ajustar y exportar sin configuración extra."
+        ],
+        "highlights": [
+          "Enfoca la interfaz en el lienzo para que dibujar siga siendo la acción principal.",
+          "Mantiene a mano las acciones comunes de edición de sprites.",
+          "Incluye un camino directo desde un sprite terminado hasta un archivo exportado."
+        ],
+        "shots": [
+          "Editor de lienzo",
+          "Exportación de sprites"
+        ]
+      },
+      "terra-gen": {
+        "title": "Terra Gen",
+        "description": "Un concepto de generador procedural de terrenos con controles de ruido ajustables.",
+        "role": "Programador",
+        "overview": [
+          "Terra Gen es un concepto de generador procedural de terrenos basado en paisajes creados con ruido.",
+          "La idea es hacer que la generación de terrenos se pueda explorar mediante un conjunto pequeño de controles claros."
+        ],
+        "highlights": [
+          "Genera terrenos a partir de ruido para que cada resultado pueda variar sin perder coherencia.",
+          "Expone un conjunto pequeño de controles para dar forma al paisaje.",
+          "Facilita comparar cómo los cambios de parámetros afectan al terreno generado."
+        ],
+        "shots": [
+          "Terreno generado",
+          "Controles de ruido"
+        ]
       }
     }
   },
@@ -125,5 +220,31 @@
     "sapphire": "Zafiro",
     "blue": "Azul",
     "lavender": "Lavanda"
+  },
+  "seo": {
+    "home": {
+      "title": "dreamdev — Programador de Videojuegos y Desarrollador Web Frontend",
+      "description": "Portfolio de Dream, programador de videojuegos y desarrollador web frontend que crea sistemas de gameplay, experiencias interactivas e interfaces web pulidas."
+    },
+    "skills": {
+      "title": "Habilidades — dreamdev",
+      "description": "Habilidades y herramientas que usa Dream en programación de videojuegos y desarrollo web frontend, incluyendo motores, lenguajes, frameworks y diseño."
+    },
+    "projects": {
+      "title": "Proyectos — dreamdev",
+      "description": "Proyectos de programación de videojuegos y frontend de Dream, desde prototipos en Unity y Unreal hasta herramientas web y generación procedural."
+    },
+    "experience": {
+      "title": "Experiencia — dreamdev",
+      "description": "Experiencia y trayectoria de Dream como programador de videojuegos y desarrollador web frontend, con proyectos indie, trabajo en equipo y aprendizaje."
+    },
+    "contact": {
+      "title": "Contacto — dreamdev",
+      "description": "Ponte en contacto con Dream para trabajo de programación de videojuegos o desarrollo web frontend, colaboraciones y nuevas oportunidades."
+    },
+    "notFound": {
+      "title": "404 — dreamdev",
+      "description": "La página que buscabas no se encontró en el portfolio de dreamdev, centrado en programación de videojuegos y desarrollo web frontend."
+    }
   }
 }

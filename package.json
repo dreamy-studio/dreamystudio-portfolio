@@ -1,62 +1,48 @@
 {
-  "name": "dreamdev0-portfolio",
+  "name": "dreamystudio-portfolio",
+  "description": "One-page portfolio with project pages for a game programmer & frontend web developer, built with Vue 3, vite-ssg, GSAP and the Catppuccin palette.",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.1.2",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
-    "preview": "vite preview",
+    "build": "vue-tsc -b && vite-ssg build && node scripts/gen-sitemap.ts && node scripts/gen-og.ts",
+    "preview": "node scripts/serve-dist.ts",
     "type-check": "vue-tsc --noEmit",
-    "lint": "eslint . --fix",
-    "lint:check": "eslint .",
-    "format": "prettier --write \"src/**/*.{vue,ts,css,md,json}\" \"*.{ts,js,json,md}\"",
-    "format:check": "prettier --check \"src/**/*.{vue,ts,css,md,json}\" \"*.{ts,js,json,md}\"",
-    "hooks:install": "lefthook install"
+    "lint": "eslint . --fix && node scripts/check-style-tokens.ts",
+    "lint:check": "eslint . && node scripts/check-style-tokens.ts",
+    "check": "pnpm lint:check && pnpm type-check"
   },
   "dependencies": {
-    "@vueuse/core": "^13.5.0",
-    "gsap": "^3.15.0",
-    "vue": "^3.5.13",
-    "vue-i18n": "^11.0.0",
-    "vue-router": "^4.5.0"
+    "@unhead/vue": "^3.5.5",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
+    "gsap": "^3.15.1",
+    "vite-ssg": "^29.1.0",
+    "vue": "^3.5.48",
+    "vue-i18n": "^11.6.0",
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@catppuccin/tailwindcss": "^1.0.0",
-    "@fontsource-variable/inter": "^5.1.1",
-    "@fontsource-variable/jetbrains-mono": "^5.1.1",
-    "@tailwindcss/vite": "^4.0.0",
-    "@tsconfig/node22": "^22.0.5",
-    "@types/node": "^22.10.5",
-    "@vitejs/plugin-vue": "^5.2.1",
-    "@vue/eslint-config-prettier": "^10.2.0",
-    "@vue/eslint-config-typescript": "^14.2.0",
+    "@fontsource-variable/google-sans": "^6.0.0",
+    "@fontsource-variable/google-sans-code": "^6.0.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tsconfig/node26": "^26.0.2",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^9.17.0",
-    "eslint-plugin-vue": "^9.32.0",
-    "lefthook": "^1.13.0",
-    "lint-staged": "^15.3.0",
-    "prettier": "^3.4.2",
-    "prettier-plugin-tailwindcss": "^0.6.9",
-    "tailwindcss": "^4.0.0",
-    "typescript": "~5.6.3",
-    "vite": "^6.0.7",
-    "vue-tsc": "^2.2.0"
-  },
-  "lint-staged": {
-    "*.{vue,ts,js}": [
-      "eslint --fix"
-    ],
-    "*.{vue,ts,js,css,md,json}": [
-      "prettier --write"
-    ]
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "vue-demi",
-      "lefthook"
-    ]
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vue-tsc": "^3.4.4"
   }
 }

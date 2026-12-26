@@ -1,123 +1,273 @@
 @import 'tailwindcss';
 @import '@catppuccin/tailwindcss/mocha.css';
+@import './styles/tokens.css';
 
 /* Default global accent — Mauve. Overridden at runtime by useAccent(). */
 :root {
   --accent: var(--catppuccin-color-mauve);
 }
 
-/* Register the accent tokens as Tailwind v4 native colors.
-   `inline` keeps them bound to the live --accent variable
-   so they update reactively when the user picks a new accent. */
+/* Register tokens as Tailwind v4 native utilities.
+   `inline` keeps values bound to live CSS variables (reactive accent/flavor). */
 @theme inline {
   --color-accent: var(--accent);
   --color-accent-soft: color-mix(in oklab, var(--accent) 30%, transparent);
   --color-accent-strong: color-mix(in oklab, var(--accent) 100%, black 18%);
-  --color-accent-on: var(--catppuccin-color-base);
+
+  --color-primary: var(--md-sys-color-primary);
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+
+  --color-secondary: var(--md-sys-color-secondary);
+  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+
+  --color-error: var(--md-sys-color-error);
+  --color-on-error: var(--md-sys-color-on-error);
+  --color-error-container: var(--md-sys-color-error-container);
+  --color-on-error-container: var(--md-sys-color-on-error-container);
+
+  --color-surface: var(--md-sys-color-surface);
+  --color-on-surface: var(--md-sys-color-on-surface);
+  --color-surface-variant: var(--md-sys-color-surface-variant);
+  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+  --color-scrim: var(--md-sys-color-scrim);
+}
+
+@theme {
+  --radius-xs: var(--md-sys-shape-xs);
+  --radius-sm: var(--md-sys-shape-sm);
+  --radius-md: var(--md-sys-shape-md);
+  --radius-lg: var(--md-sys-shape-lg);
+  --radius-xl: var(--md-sys-shape-xl);
+  --radius-2xl: var(--md-sys-shape-xl);
+  --radius-3xl: var(--md-sys-shape-xl);
+  --radius-full: var(--md-sys-shape-full);
+
+  --shadow-elevation-1: var(--md-sys-elevation-1);
+  --shadow-elevation-2: var(--md-sys-elevation-2);
+  --shadow-elevation-3: var(--md-sys-elevation-3);
+
+  /* Material 3 type scale (size/line-height/letter-spacing only; no font-weight). */
+  --text-display-large: 3.5625rem;
+  --text-display-large--line-height: 4rem;
+  --text-display-large--letter-spacing: -0.015625rem;
+  --text-display-medium: 2.8125rem;
+  --text-display-medium--line-height: 3.25rem;
+  --text-display-medium--letter-spacing: 0rem;
+  --text-display-small: 2.25rem;
+  --text-display-small--line-height: 2.75rem;
+  --text-display-small--letter-spacing: 0rem;
+
+  --text-headline-large: 2rem;
+  --text-headline-large--line-height: 2.5rem;
+  --text-headline-large--letter-spacing: 0rem;
+  --text-headline-medium: 1.75rem;
+  --text-headline-medium--line-height: 2.25rem;
+  --text-headline-medium--letter-spacing: 0rem;
+  --text-headline-small: 1.5rem;
+  --text-headline-small--line-height: 2rem;
+  --text-headline-small--letter-spacing: 0rem;
+
+  --text-title-large: 1.375rem;
+  --text-title-large--line-height: 1.75rem;
+  --text-title-large--letter-spacing: 0rem;
+  --text-title-medium: 1rem;
+  --text-title-medium--line-height: 1.5rem;
+  --text-title-medium--letter-spacing: 0.009375rem;
+  --text-title-small: 0.875rem;
+  --text-title-small--line-height: 1.25rem;
+  --text-title-small--letter-spacing: 0.00625rem;
+
+  --text-body-large: 1rem;
+  --text-body-large--line-height: 1.5rem;
+  --text-body-large--letter-spacing: 0.03125rem;
+  --text-body-medium: 0.875rem;
+  --text-body-medium--line-height: 1.25rem;
+  --text-body-medium--letter-spacing: 0.015625rem;
+  --text-body-small: 0.75rem;
+  --text-body-small--line-height: 1rem;
+  --text-body-small--letter-spacing: 0.025rem;
+
+  --text-label-large: 0.875rem;
+  --text-label-large--line-height: 1.25rem;
+  --text-label-large--letter-spacing: 0.00625rem;
+  --text-label-medium: 0.75rem;
+  --text-label-medium--line-height: 1rem;
+  --text-label-medium--letter-spacing: 0.03125rem;
+  --text-label-small: 0.6875rem;
+  --text-label-small--line-height: 1rem;
+  --text-label-small--letter-spacing: 0.03125rem;
 }
 
 /* ─────────── Global resets & base ─────────── */
-html,
-body,
-#app {
-  height: 100%;
+:root {
+  --header-h: 4rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 5rem;
+  }
 }
 
 html {
   background-color: var(--catppuccin-color-base);
   color: var(--catppuccin-color-text);
-  overflow: hidden;
 }
 
 body {
   background-color: var(--catppuccin-color-base);
   color: var(--catppuccin-color-text);
   font-family:
-    'Inter Variable',
+    'Google Sans Variable',
     ui-sans-serif,
     system-ui,
     -apple-system,
+    BlinkMacSystemFont,
     'Segoe UI',
-    Roboto,
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow: hidden;
 }
 
 #app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--catppuccin-color-base);
 }
 
 code,
 pre,
 .font-mono {
-  font-family: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-/* ─────────── Scrollbar (Webkit) ─────────── */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent) var(--catppuccin-color-mantle);
-}
-
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-*::-webkit-scrollbar-track {
-  background: var(--catppuccin-color-mantle);
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: var(--accent);
-  border-radius: 9999px;
-  border: 2px solid var(--catppuccin-color-mantle);
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background-color: var(--accent-strong);
+  font-family: 'Google Sans Code Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ─────────── Selection & focus ─────────── */
 ::selection {
-  background: var(--accent);
-  color: var(--catppuccin-color-base);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-surface);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--md-sys-color-on-surface);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
-/* ─────────── Stage (slide deck) ─────────── */
-.stage {
+/* ─────────── Material state layer ─────────── */
+.state-layer {
   position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  touch-action: none;
-  overscroll-behavior: none;
+  isolation: isolate;
 }
 
-.slide-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.state-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.state-layer:hover::after {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+.state-layer:focus-visible::after {
+  opacity: var(--md-sys-state-focus-opacity);
+}
+
+.state-layer:active::after {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+
+.state-layer:disabled::after,
+.state-layer[aria-disabled='true']::after {
+  opacity: 0;
+}
+
+/* ─────────── Section container (responsive max-width) ─────────── */
+.section-container {
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .section-container { max-width: 56rem; } /* max-w-4xl */
+}
+
+@media (min-width: 1024px) {
+  .section-container { max-width: 64rem; } /* max-w-5xl */
+}
+
+@media (min-width: 1280px) {
+  .section-container { max-width: 72rem; } /* max-w-6xl */
+}
+
+@media (min-width: 1536px) {
+  .section-container { max-width: 80rem; } /* max-w-7xl */
+}
+
+/* Snap is desktop-only: About is taller than a phone viewport, and snapping a
+   section that overflows is exactly the trap D3 forbids. */
+@media (min-width: 768px) {
+  html.is-deck {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: var(--header-h);
+    overscroll-behavior-y: contain;
+  }
+
+  /* The footer is the last thing on the deck page. Without a snap position of
+     its own, proximity snapping pulls the page back to the last slide and the
+     footer nav can never be scrolled into view. */
+  html.is-deck footer {
+    scroll-snap-align: end;
+  }
+}
+
+.deck-section {
+  min-height: calc(100dvh - var(--header-h));
+  scroll-margin-top: var(--header-h);
+}
+
+@media (min-width: 768px) {
+  .deck-section {
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* ─────────── Custom cursor (desktop only) ─────────── */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html, html * {
+    cursor: none !important;
+  }
 }
 
 /* ─────────── Reduced motion ─────────── */
 @media (prefers-reduced-motion: reduce) {
-  html,
-  body {
-    overflow: auto;
-  }
-  .stage {
-    touch-action: auto;
-  }
   *,
   *::before,
   *::after {

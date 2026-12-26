@@ -24,14 +24,19 @@ export interface SocialLink {
   href: string
 }
 
+export type ProjectSlug = 'dark-forest' | 'neon-runner' | 'voxel-shooter' | 'pixel-art-tool' | 'terra-gen'
+
 export interface Project {
-  slug: 'alpha' | 'neon-runner' | 'dreamdev-web'
-  stack: readonly string[]
-  cover: string
-  links: ReadonlyArray<{ label: 'source' | 'play'; href: string }>
+  slug: ProjectSlug
+  year: number
+  stack: string[]                    // may be empty: an unknown stack is not a made-up one
+  status: 'shipped' | 'wip' | 'concept'
+  cover?: string            // 16:9, /projects/<slug>/cover.webp
+  screenshots?: string[]    // 16:9, /projects/<slug>/shot-01.webp
+  links?: { source?: string; download?: string }
 }
 
-export type SkillCategory = 'engines' | 'languages' | 'frontend' | 'design'
+export type SkillCategory = 'engines' | 'languages' | 'frontend' | 'design' | 'tools'
 
 export type ExperienceSlug = 'indie' | 'studio' | 'education'
 

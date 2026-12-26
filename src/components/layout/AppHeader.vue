@@ -1,80 +1,87 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import LocaleSwitcher from '@/components/ui/LocaleSwitcher.vue'
 import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 import AccentPicker from '@/components/ui/AccentPicker.vue'
-import type { NavSection } from '@/types'
-import { useTemplateRef } from 'vue'
+import MobileNav from '@/components/layout/MobileNav.vue'
+import AppTopBar from '@/components/layout/AppTopBar.vue'
+import { NAV_SECTIONS, isNavItemCurrent } from '@/router/nav'
 
-const props = defineProps<{ active: string }>()
-const emit = defineEmits<{ jump: [id: string] }>()
+const props = defineProps<{ activeSection?: string }>()
 
 const { t } = useI18n()
+const route = useRoute()
 
-const sections: NavSection[] = [
-  { id: 'hero', key: 'hero' },
-  { id: 'about', key: 'about' },
-  { id: 'skills', key: 'skills' },
-  { id: 'projects', key: 'projects' },
-  { id: 'experience', key: 'experience' },
-  { id: 'contact', key: 'contact' },
-]
-
-function go(id: string) {
-  emit('jump', id)
+function isCurrent(key: string): boolean {
+  return isNavItemCurrent(route, key, props.activeSection)
 }
-
-void props
-
-const root = useTemplateRef<HTMLElement>('root')
-const items = useTemplateRef<HTMLElement>('items')
-
-defineExpose({ root, items })
 </script>
 
 <template>
-  <header
-    ref="root"
-    class="fixed inset-x-0 top-0 z-40 flex h-20 items-center justify-between gap-3 px-20"
-  >
-    <a
-      data-entry-item
-      href="#hero"
-      class="group flex items-center gap-2 font-mono text-sm font-bold tracking-tight"
-      @click.prevent="go('hero')"
+  <AppTopBar>
+    <RouterLink
+      :to="{ name: 'home' }"
+      :aria-label="t('nav.items.hero')"
+      class="text-on-surface state-layer inline-flex size-11 items-center justify-center rounded-full font-mono text-label-large font-bold tracking-tight"
     >
-      <span
-        class="from-accent to-accent-strong text-ctp-base flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br"
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 48 48"
+        class="h-8 w-8 rounded-lg"
+        fill="currentColor"
+        aria-hidden="true"
       >
-        &lt;0&gt;
-      </span>
-    </a>
+        <path d="M40.8 7.2c6.4 8.6 5.2 21.9-3.4 30.5s-21.9 9.8-30.5 3.4c9.4 9.4 24.5 9.4 33.9 0s9.4-24.5 0-33.9z" />
+        <path d="M40.8 7.2c.4 7.2-3 16.6-10.2 23.8s-16.6 10.5-23.8 10.2c8.3 4.8 20.6 3.1 28.8-5.1s10-20.5 5.2-28.9z" />
+        <path d="M28.9 18.2c.3-.1.6 0 .8.2s.3.5.2.8l-1.8 4.2 3 3.4c.2.2.3.6.1.8s-.4.4-.7.4l-4.6-.4-2.3 4c-.2.2-.5.4-.8.3-.3 0-.5-.3-.6-.6l-1-4.5-4.5-1c-.3-.1-.5-.3-.6-.6s.1-.6.4-.8l4-2.3-.4-4.6c0-.3.1-.6.4-.7s.6-.1.8.1l3.4 3 4.2-1.8z" />
+        <path d="M40.8 7.2c-8.3-4.8-20.6-3.1-28.8 5.1s-10 20.5-5.2 28.9c-.4-7.2 3-16.6 10.2-23.8s16.6-10.5 23.8-10.2z" />
+        <path d="M40.8 7.2c-9.4-9.4-24.5-9.4-33.9 0s-9.4 24.5 0 33.9c-6.4-8.6-5.2-21.9 3.4-30.5s21.9-9.8 30.5-3.4z" />
+      </svg>
+    </RouterLink>
 
-    <nav ref="items" class="hidden items-center gap-1 md:flex" :aria-label="t('nav.items.hero')">
-      <button
-        v-for="s in sections"
-        :key="s.id"
-        data-entry-item
-        type="button"
-        :aria-current="props.active === s.id ? 'true' : undefined"
-        class="text-ctp-subtext1 hover:text-ctp-text rounded-md px-3 py-1.5 text-sm font-medium transition-colors"
-        :class="props.active === s.id ? 'text-accent' : ''"
-        @click="go(s.id)"
+    <nav
+      class="hidden items-center gap-1 md:flex"
+      :aria-label="t('nav.items.hero')"
+    >
+      <RouterLink
+        v-for="s in NAV_SECTIONS"
+        :key="s.key"
+        :to="s.to"
+        :aria-current="isCurrent(s.key) ? 'page' : undefined"
+        class="state-layer relative rounded-full px-3 py-2 text-label-large font-medium transition-colors"
+        :class="isCurrent(s.key) ? 'text-on-surface' : 'text-on-surface-variant'"
       >
         {{ t(`nav.items.${s.key}`) }}
-      </button>
+      </RouterLink>
     </nav>
 
-    <div ref="items" class="flex items-center gap-2">
-      <div data-entry-item>
-        <LocaleSwitcher />
-      </div>
-      <div data-entry-item>
-        <ThemeToggle />
-      </div>
-      <div data-entry-item>
-        <AccentPicker />
-      </div>
+    <div class="hidden items-center gap-1 md:flex">
+      <LocaleSwitcher />
+      <ThemeToggle />
+      <AccentPicker />
     </div>
-  </header>
+
+    <MobileNav
+      class="md:hidden"
+      :active-section="activeSection"
+    />
+  </AppTopBar>
 </template>
+
+<style scoped>
+nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--md-sys-color-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+</style>

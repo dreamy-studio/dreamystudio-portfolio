@@ -1,19 +1,34 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import { watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { computeRoute, inject as injectAnalytics, pageview } from '@vercel/analytics'
+import { SpeedInsights } from '@vercel/speed-insights/vue'
+import AppLayout from '@/components/layout/AppLayout.vue'
+import CustomCursor from '@/components/ui/CustomCursor.vue'
+import { isBrowser } from '@/composables/isBrowser'
+
+// Route support by hand: the vendor Vue component watches the whole route, so
+// hash-only navigation (`/#about`) would queue another pageview for `/`.
+// `inject` is browser-guarded, and the watcher only runs after hydration.
+injectAnalytics({ disableAutoTrack: true, framework: 'vue' })
+
+if (isBrowser) {
+  const route = useRoute()
+  watch(
+    () => route.path,
+    () => {
+      pageview({
+        route: computeRoute(route.path, route.params),
+        path: route.path,
+      })
+    },
+    { immediate: true },
+  )
+}
 </script>
 
 <template>
-  <RouterView v-slot="{ Component, route }">
-    <Transition
-      mode="out-in"
-      enter-active-class="transition-opacity duration-200"
-      enter-from-class="opacity-0"
-      enter-to-class="opacity-100"
-      leave-active-class="transition-opacity duration-150"
-      leave-from-class="opacity-100"
-      leave-to-class="opacity-0"
-    >
-      <component :is="Component" :key="route.fullPath" />
-    </Transition>
-  </RouterView>
+  <AppLayout />
+  <CustomCursor />
+  <SpeedInsights />
 </template>

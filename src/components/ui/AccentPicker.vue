@@ -1,21 +1,37 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { onClickOutside, onKeyStroke } from '@vueuse/core'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAccent } from '@/composables/useAccent'
-import { useTheme } from '@/composables/useTheme'
 import { accents } from '@/data/accents'
+import AppIconButton from '@/components/ui/AppIconButton.vue'
 import type { AccentId } from '@/types'
 
 const { t } = useI18n()
 const { accent, set } = useAccent()
-const { flavor } = useTheme()
 
 const open = ref(false)
 const root = ref<HTMLElement | null>(null)
 
-onClickOutside(root, () => (open.value = false))
-onKeyStroke('Escape', () => (open.value = false))
+function onDocumentPointerDown(event: PointerEvent) {
+  const target = event.target
+  if (!(target instanceof Node)) return
+  if (root.value?.contains(target)) return
+  open.value = false
+}
+
+function onDocumentKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') open.value = false
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', onDocumentPointerDown)
+  document.addEventListener('keydown', onDocumentKeydown)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', onDocumentPointerDown)
+  document.removeEventListener('keydown', onDocumentKeydown)
+})
 
 function pick(id: AccentId) {
   set(id)
@@ -26,33 +42,31 @@ const swatches = computed(() =>
   accents.map((a) => ({
     id: a.id,
     label: t(`accents.${a.id}`),
-    color: flavor.value === 'mocha' ? a.mochaHex : a.latteHex,
+    color: a.color,
     isActive: a.id === accent.value,
   })),
 )
 
-const currentSwatch = computed(() => {
-  const active = accents.find((a) => a.id === accent.value)
-  return flavor.value === 'mocha' ? active?.mochaHex : active?.latteHex
-})
+const currentSwatch = computed(() => accents.find((a) => a.id === accent.value)?.color)
 </script>
 
 <template>
-  <div ref="root" class="relative">
-    <button
-      type="button"
-      :aria-label="t('header.accent')"
-      :title="t('header.accent')"
+  <div
+    ref="root"
+    class="relative"
+  >
+    <AppIconButton
+      :label="t('header.accent')"
       :aria-expanded="open"
       aria-haspopup="dialog"
-      class="border-ctp-surface1 bg-ctp-surface0/80 text-ctp-text hover:border-accent hover:text-accent focus-visible:border-accent flex h-10 w-10 items-center justify-center rounded-lg border transition-all"
+      aria-controls="accent-picker-dialog"
       @click="open = !open"
     >
       <span
-        class="ring-ctp-base block h-5 w-5 rounded-full ring-2 transition-all duration-300"
+        class="ring-outline-variant block size-5 rounded-full ring-2 transition-all duration-300"
         :style="{ backgroundColor: currentSwatch }"
       />
-    </button>
+    </AppIconButton>
 
     <Transition
       enter-active-class="transition duration-150 ease-out"
@@ -64,42 +78,49 @@ const currentSwatch = computed(() => {
     >
       <div
         v-if="open"
+        id="accent-picker-dialog"
         role="dialog"
         :aria-label="t('header.accent')"
-        class="border-ctp-surface1 bg-ctp-mantle/95 absolute top-full right-0 z-50 mt-2 w-64 origin-top-right rounded-xl border p-3 shadow-2xl backdrop-blur"
+        class="border-outline-variant bg-surface-container-high absolute top-full right-0 z-[100] mt-2 w-72 origin-top-right rounded-md border p-3 shadow-elevation-2"
       >
-        <div class="text-ctp-subtext0 mb-2 px-1 text-xs font-semibold tracking-wider uppercase">
+        <div class="text-on-surface-variant mb-2 px-1 text-label-medium font-semibold tracking-wider uppercase">
           {{ t('header.accent') }}
         </div>
-        <div class="grid grid-cols-7 gap-2">
+        <div class="flex flex-col">
           <button
             v-for="s in swatches"
             :key="s.id"
             type="button"
+            data-cursor-hover
             :aria-label="s.label"
             :aria-pressed="s.isActive"
             :title="s.label"
-            class="group ring-ctp-surface1 relative flex aspect-square items-center justify-center rounded-full ring-1 transition-transform hover:scale-110 focus-visible:scale-110"
-            :class="s.isActive ? 'ring-accent ring-2' : ''"
-            :style="{ backgroundColor: s.color }"
+            class="state-layer text-on-surface flex items-center gap-3 rounded-sm px-2 py-2 text-left text-label-large"
             @click="pick(s.id)"
           >
-            <svg
-              v-if="s.isActive"
-              xmlns="http://www.w3.org/2000/svg"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="text-ctp-base"
-              aria-hidden="true"
+            <span
+              class="ring-outline-variant relative inline-flex size-6 shrink-0 items-center justify-center rounded-full ring-1"
+              :class="s.isActive ? 'ring-primary ring-2' : ''"
+              :style="{ backgroundColor: s.color }"
             >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
+              <svg
+                v-if="s.isActive"
+                xmlns="http://www.w3.org/2000/svg"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="text-surface"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span class="text-on-surface-variant">{{ s.label }}</span>
           </button>
         </div>
       </div>
